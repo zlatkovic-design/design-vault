@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080">
+  <meta name="robots" content="noindex">
+  <title>Design Vault — promo scene</title>
+  <!-- A scripted 1080 x 1080 scene for the LinkedIn video. Plays on window.__go(), logs sound cues in window.__cues.
+       Not part of the site: it loads the heavy graph layout from promo/vault-graph-data.js. -->
+  <script>
+    /* ?slow=K plays the whole scene K times slower (clock, timers, frames and CSS motion), so a slow screen
+       recorder still catches every frame; the video is sped back up K times in ffmpeg. Cue times stay in scene seconds. */
+    (() => {
+      const K = +(new URLSearchParams(location.search).get('slow') || 1); window.__K = K; if (K === 1) return;
+      const pn = performance.now.bind(performance), t0 = pn();
+      performance.now = () => t0 + (pn() - t0) / K;
+      const st = window.setTimeout, si = window.setInterval, raf = window.requestAnimationFrame;
+      window.setTimeout = (f, ms, ...a) => st(f, (ms || 0) * K, ...a);
+      window.setInterval = (f, ms, ...a) => si(f, (ms || 0) * K, ...a);
+      window.requestAnimationFrame = cb => raf(() => cb(performance.now()));
+      document.documentElement.style.setProperty('--K', K);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site/css/base.css?v=7">
+  <link rel="stylesheet" href="../site/css/mirno.css?v=6">
+  <style>
+    html, body { width: 1080px; height: 1080px; overflow: hidden; }
+    body { margin: 0; background: #0A0B0A; color: #F1F3EE; font-family: var(--m-font); cursor: none; }
+    .st { position: relative; width: 1080px; height: 1080px; overflow: hidden; background: radial-gradient(65% 60% at 50% 55%, #111611, #090A09); }
+    canvas { position: absolute; inset: 0; width: 1080px; height: 1080px; opacity: 0; transition: opacity 1.2s; }
+    canvas.on { opacity: 1; }
+    .top { position: absolute; left: 64px; right: 64px; top: 56px; display: flex; justify-content: space-between; font: 400 15px/1 var(--m-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--m-mute); z-index: 3; }
+    .top b { font-weight: 500; color: #F1F3EE; }
+    .cap { position: absolute; left: 64px; right: 64px; top: 112px; margin: 0; font: 400 60px/1.04 var(--m-font); letter-spacing: -.035em; z-index: 3; text-shadow: 0 2px 30px #090A09; }
+    .cap span { display: inline-block; opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .8s cubic-bezier(.2, .7, 0, 1); }
+    .cap.in span { opacity: 1; transform: none; }
+    .cap em { font-family: var(--m-serif); font-style: italic; letter-spacing: -.02em; color: var(--m-acc); }
+    .read { position: absolute; left: 64px; bottom: 60px; font: 400 18px/1 var(--m-mono); color: var(--m-acc); z-index: 3; white-space: pre; }
+    /* act 1: a profile search that finds nothing (drawn for the video, not LinkedIn's interface) */
+    .search { position: absolute; left: 140px; right: 140px; top: 470px; display: flex; align-items: center; gap: 16px; height: 84px; padding: 0 30px; border-radius: 42px; background: #171A17; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.1); font-size: 30px; transition: opacity .6s, transform .8s cubic-bezier(.2, .7, 0, 1); z-index: 2; }
+    .search svg { width: 30px; height: 30px; fill: none; stroke: #8B9189; stroke-width: 2; flex: none; }
+    .search i { width: 2px; height: 34px; background: var(--m-acc); animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .search.shake { animation: shake .45s; }
+    @keyframes shake { 20% { transform: translateX(-12px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(3px); } }
+    .none { position: absolute; left: 0; right: 0; top: 580px; text-align: center; font: 400 20px/1 var(--m-mono); color: #8B9189; opacity: 0; transition: opacity .5s; z-index: 2; }
+    .gone { opacity: 0 !important; transform: translateY(-30px) !important; pointer-events: none; }
+    /* act 2: the export */
+    .pipe { position: absolute; left: 0; right: 0; top: 440px; display: flex; justify-content: center; align-items: center; gap: 26px; opacity: 0; transition: opacity .6s, transform .8s cubic-bezier(.2, .7, 0, 1); z-index: 2; }
+    .pipe.on { opacity: 1; }
+    .pipe b { padding: 20px 30px; border-radius: 22px; background: #171A17; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.1); font-size: 30px; font-weight: 500; }
+    .pipe b.acc { background: var(--m-acc); color: #07130B; box-shadow: none; }
+    .pipe span { font: 400 30px/1 var(--m-mono); color: #8B9189; }
+    .big { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font: 300 150px/1 var(--m-font); letter-spacing: -.05em; opacity: 0; transition: opacity .6s, transform .8s cubic-bezier(.2, .7, 0, 1); z-index: 2; }
+    .big.on { opacity: 1; }
+    .big small { display: block; margin-top: 10px; font: 400 18px/1 var(--m-mono); letter-spacing: .06em; text-transform: uppercase; color: #8B9189; }
+    .big b { font-weight: 300; display: inline-block; white-space: pre; }
+    .end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 22px; background: #0A0B0A; opacity: 0; transition: opacity .9s; z-index: 5; }
+    .end.in { opacity: 1; }
+    .end svg { width: 84px; height: 64px; fill: none; stroke: var(--m-acc); stroke-width: 1.6; stroke-linejoin: round; }
+    .end h1 { margin: 0; font: 400 104px/1 var(--m-font); letter-spacing: -.04em; }
+    .end h1 em { font-family: var(--m-serif); font-style: italic; color: var(--m-acc); letter-spacing: -.02em; }
+    .end p { margin: 0; font: 400 17px/1.6 var(--m-mono); letter-spacing: .06em; text-transform: uppercase; color: #8B9189; text-align: center; }
+    .end p b { font-weight: 500; color: #F1F3EE; }
+    /* slow motion: every CSS duration times K */
+    :root { --K: 1; }
+    canvas { transition-duration: calc(1.2s * var(--K)); }
+    .cap span { transition-duration: calc(.5s * var(--K)), calc(.8s * var(--K)); }
+    .search, .pipe, .big { transition-duration: calc(.6s * var(--K)), calc(.8s * var(--K)); }
+    .search i { animation-duration: calc(1s * var(--K)); }
+    .search.shake { animation-duration: calc(.45s * var(--K)); }
+    .none { transition-duration: calc(.5s * var(--K)); }
+    .end { transition-duration: calc(.9s * var(--K)); }
+  </style>
+</head>
+<body class="mi" data-theme="dark">
+<div class="st">
+  <canvas data-cv></canvas>
+  <div class="top"><span><b>Design Vault</b> · side project</span><span>Obsidian</span></div>
+  <h2 class="cap" data-cap><span></span></h2>
+  <div class="search" data-search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-typed></span><i></i></div>
+  <p class="none" data-none>no way to search one person's posts by topic</p>
+  <div class="pipe" data-pipe><b>LinkedIn posts</b><span>→</span><b class="acc">Apify</b><span>→</span><b>Obsidian</b></div>
+  <div class="big" data-big><b data-num>0</b><small>posts, one note each</small></div>
+  <p class="read" data-read></p>
+  <div class="end" data-end>
+    <svg viewBox="0 0 32 24"><rect x="5" y="4" width="22" height="16" rx="3"/><path d="M5 9h22M10 4v5"/></svg>
+    <h1>Design <em>Vault</em></h1>
+    <p>A side project by <b>Nikola Zlatković</b><br>zlatkovic.design</p>
+  </div>
+</div>
+
+<script src="../site/assets/vault/vault-data.js?v=3"></script>
+<script src="../promo/vault-graph-data.js?v=1"></script>
+<script src="../site/js/mirno.js?v=6"></script>
+<script>
+(() => {
+  const V = window.VAULT, G = window.VAULT_GRAPH, $ = s => document.querySelector(s);
+  const POSTS = V.posts.map(([d, t, u, g]) => ({ d, t, g, low: (t + ' ' + g.map(i => V.tags[i]).join(' ')).toLowerCase() }));
+  const cv = $('[data-cv]'), x = cv.getContext('2d'), dpr = devicePixelRatio || 1, W = 1080, H = 1080;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ACC = '#8CF5A6';
+
+  /* graph nodes: index, tag notes, posts (layout from tools/build_vault.py) */
+  const N = [{ k: 'root', bx: G.root[0], by: G.root[1], r: 7, nb: [], label: 'index' }];
+  G.hubs.forEach(([name, [hx, hy], ms]) => N.push({ k: 'hub', bx: hx, by: hy, r: 2.8 + Math.sqrt(ms.length) * .45, nb: [], label: '#' + name, name, n: ms.length }));
+  const P0 = N.length;
+  POSTS.forEach((p, i) => N.push({ k: 'post', bx: G.xy[2 * i], by: G.xy[2 * i + 1], r: 1.8, nb: [], post: i }));
+  const L = [];
+  G.hubs.forEach(([, , ms], h) => { L.push([0, 1 + h]); N[0].nb.push(1 + h); ms.forEach(m => { L.push([1 + h, P0 + m]); N[1 + h].nb.push(P0 + m); N[P0 + m].nb.push(1 + h); }); });
+  N.forEach((n, i) => { const a = (i * 2.399) % 6.283; n.x = Math.cos(a) * 8; n.y = Math.sin(a) * 8; n.ph = (i * 1.7) % 6.283; n.delay = (n.k === 'post' ? 300 : 0) + Math.hypot(n.bx, n.by) * .75; });
+  const hubBy = name => 1 + G.hubs.findIndex(h => h[0] === name);
+  const ext = (() => { const d = N.map(n => Math.hypot(n.bx, n.by)).sort((a, b) => a - b); return d[Math.floor(d.length * .985)]; })();
+
+  /* camera: eased towards a target (cx, cy in world units, s = pixels per unit) */
+  const S0 = 900 / (2 * ext);
+  const cam = { cx: 0, cy: 60, s: S0 }, aim = { cx: 0, cy: 60, s: S0 };
+  let hot = -1, hotAmt = 0, match = null, start = 0, running = false;
+  const sx = n => W / 2 + (n.x - cam.cx) * cam.s, sy = n => H / 2 + 40 + (n.y - cam.cy) * cam.s;
+  const frame = now => {
+    requestAnimationFrame(frame);
+    if (!running) return;
+    const age = now - start;
+    for (const k of ['cx', 'cy', 's']) cam[k] += (aim[k] - cam[k]) * .045;
+    hotAmt += ((hot >= 0 ? 1 : 0) - hotAmt) * .12;
+    for (const n of N) {
+      const a = Math.min(1, Math.max(0, (age - n.delay) / 1500)), e = 1 - Math.pow(1 - a, 3);
+      const tx = n.bx + Math.sin(now / 2600 + n.ph) * 2.4, ty = n.by + Math.cos(now / 3100 + n.ph) * 2.4;
+      n.x += (tx * e - n.x) * .16; n.y += (ty * e - n.y) * .16;
+    }
+    const rad = n => n.r * Math.min(2.6, Math.max(.9, Math.sqrt(cam.s * 2.6)));
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+    const focus = hot >= 0 ? new Set([hot, ...N[hot].nb]) : null;
+    x.lineWidth = 1; x.strokeStyle = `rgba(255,255,255,${.06 - .04 * Math.max(hotAmt, match ? 1 : 0)})`;
+    x.beginPath(); for (const [a, b] of L) { x.moveTo(sx(N[a]), sy(N[a])); x.lineTo(sx(N[b]), sy(N[b])); } x.stroke();
+    if (focus) { x.strokeStyle = ACC; x.globalAlpha = .6 * hotAmt; x.beginPath(); for (const j of N[hot].nb) { x.moveTo(sx(N[hot]), sy(N[hot])); x.lineTo(sx(N[j]), sy(N[j])); } x.stroke(); }
+    for (let i = 0; i < N.length; i++) {
+      const n = N[i], X = sx(n), Y = sy(n); if (X < -30 || Y < -30 || X > W + 30 || Y > H + 30) continue;
+      const lit = focus ? focus.has(i) : match ? (n.k === 'post' && match.has(n.post)) : true;
+      x.globalAlpha = lit ? 1 : 1 - .84 * Math.max(hotAmt, match ? 1 : 0);
+      x.fillStyle = n.k === 'root' ? '#F1F3EE' : n.k === 'hub' ? ACC : (lit && (focus || match) ? '#F1F3EE' : '#8B9189');
+      x.beginPath(); x.arc(X, Y, rad(n) * (i === hot ? 1 + .6 * hotAmt : (match && lit && n.k === 'post' ? 2.2 : 1)), 0, 6.283); x.fill();
+    }
+    x.font = '500 17px Geist, system-ui, sans-serif'; x.textAlign = 'center';
+    for (let i = 1; i < P0; i++) {
+      const n = N[i]; let al = Math.max(0, Math.min(1, (Math.sqrt(n.n) * cam.s - 10) / 5));
+      if (focus) al = i === hot ? 1 : al * (1 - .85 * hotAmt);
+      if (al < .03) continue;
+      x.globalAlpha = al; x.fillStyle = '#F1F3EE'; x.fillText(n.label, sx(n), sy(n) - rad(n) - 8);
+    }
+    x.globalAlpha = 1;
+  };
+  requestAnimationFrame(frame);
+
+  const cap = $('[data-cap]'), read = $('[data-read]');
+  const cues = window.__cues = []; let t0 = 0;
+  const cue = k => cues.push([+((performance.now() - t0) / 1000).toFixed(3), k]);
+  const say = html => { cap.classList.remove('in'); setTimeout(() => { cap.firstElementChild.innerHTML = html; cap.classList.add('in'); cue('caption'); }, 260); };
+  const scr = (el, t) => Mirno.scramble(el, t);
+  const type = (el, text, ms = 70) => [...text].forEach((ch, i) => setTimeout(() => { el.textContent += ch; if (i % 2 === 0) cue('key'); }, i * ms));
+  const focusHub = name => { hot = hubBy(name); const n = N[hot]; aim.cx = n.bx * .7; aim.cy = n.by * .7; aim.s = S0 * 1.9; cue('hover'); scr(read, `#${name} · ${n.n} posts`); };
+  const STEPS = [
+    [0.3, () => say('I keep going back to one profile for <em>design</em> resources.')],
+    [2.6, () => type($('[data-typed]'), 'dashboard tables')],
+    [4.4, () => { $('[data-search]').classList.add('shake'); $('[data-none]').style.opacity = 1; cue('select'); }],
+    [5.4, () => say('Its search can’t find them <em>again</em>.')],
+    [8.0, () => { $('[data-search]').classList.add('gone'); $('[data-none]').classList.add('gone'); say('So I pulled them into my own <em>vault</em>.'); }],
+    [8.8, () => { $('[data-pipe]').classList.add('on'); cue('switch'); }],
+    [10.2, () => { $('[data-big]').classList.add('on'); scr($('[data-num]'), '2,528'); cue('morph'); }],
+    [13.0, () => { $('[data-pipe]').classList.add('gone'); $('[data-big]').classList.add('gone'); say('Every post, linked by <em>topic</em>.'); }],
+    [13.4, () => { cv.classList.add('on'); running = true; start = performance.now(); cue('summon'); }],
+    [17.6, () => { say('Pull one thread…'); focusHub('design-systems'); }],
+    [20.4, () => focusHub('accessibility')],
+    [22.6, () => focusHub('ai')],
+    [24.8, () => { hot = -1; aim.cx = 0; aim.cy = 60; aim.s = S0; say('…or search all of it.'); scr(read, 'search: tokens'); cue('switch'); }],
+    [26.6, () => { match = new Set(POSTS.map((p, i) => p.low.includes('tokens') ? i : -1).filter(i => i >= 0)); scr(read, `search: tokens · ${match.size} posts`); cue('select'); }],
+    [29.6, () => { match = null; say('Next: more people I learn <em>from</em>.'); scr(read, '2,528 posts · 182 topics · 1 vault'); cue('morph'); }],
+    [32.6, () => { cap.classList.remove('in'); $('[data-end]').classList.add('in'); cue('end'); }],
+  ];
+  window.__len = 37;
+  window.__go = () => { t0 = performance.now(); cues.length = 0; STEPS.forEach(([t, f]) => setTimeout(f, t * 1000)); return true; };
+})();
+</script>
+</body>
+</html>

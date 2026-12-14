@@ -1,0 +1,11 @@
+*.mp4
+*.zip
+*.wav
+dist/
+.netlify/
+__pycache__/
+
+# Private: the repo is public. These stay on this computer only.
+_Claude handoff/
+promo/for-vitaly/
+promo/vitaly-message.md

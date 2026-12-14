@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Vault — 3,269 design posts from 12 people, searchable</title>
+  <meta name="description" content="Design Vault: LinkedIn posts on UX, design systems and AI from 12 designers, pulled into an Obsidian vault and tagged. Search 3,269 posts by person, topic, year or words; every result links to the original.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Design Vault — 3,269 design posts from 12 people, searchable">
+  <meta property="og:description" content="LinkedIn posts from 12 designers, tagged in Obsidian and searchable here. Every result links to the original.">
+  <meta name="theme-color" content="#0A0B0A">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/base.css?v=7">
+  <link rel="stylesheet" href="./css/mirno.css?v=6">
+  <link rel="stylesheet" href="./css/mirno-docs.css?v=6">
+  <link rel="stylesheet" href="./css/vault.css?v=6">
+</head>
+<body class="mi vt" data-theme="dark">
+
+<header class="mi-bar">
+  <div class="mi-bar__in">
+    <a href="#" class="mi-logo" data-cursor="Top" aria-label="Design Vault, back to top">
+      <svg viewBox="0 0 32 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="4" width="22" height="16" rx="3"/><path d="M5 9h22M10 4v5"/></g></svg>
+      <b>Design Vault</b><span>side project</span>
+    </a>
+    <nav class="mi-links" aria-label="Sections">
+      <a href="#browse">Browse</a>
+      <a href="#new">What's new</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#why">Why</a>
+      <a href="#how">How it's built</a>
+    </nav>
+    <a class="m-btn mi-get" href="#browse" data-search-go data-cursor="Search"><span class="m-btn__label">Search the vault</span><svg class="m-ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap vt-hero">
+    <div class="vt-hero__intro">
+      <p class="mi-kicker" data-reveal>Side project · Obsidian · <span data-version>v2</span></p>
+      <h1 data-reveal style="--d:.06s">Design <em>Vault</em></h1>
+      <p class="vt-lead" data-reveal style="--d:.12s">LinkedIn posts from <span data-n="authors">12</span> designers I learn from, in one Obsidian vault. Search by person, topic or year. Every result opens the original post.</p>
+      <ul class="mh-facts mono" data-reveal style="--d:.18s">
+        <li><b data-n="posts">3,269</b> posts</li>
+        <li><b data-n="authors">12</b> people</li>
+        <li><b data-n="tags">488</b> topics</li>
+        <li><b data-n="span">2015–2026</b></li>
+      </ul>
+    </div>
+    <aside class="vt-feat" data-feat aria-label="Featured post" data-reveal style="--d:.16s"></aside>
+  </section>
+
+  <section class="wrap vt-browse" id="browse">
+    <div class="vt-bar" data-bar>
+      <label class="m-field vt-search">
+        <input type="search" placeholder=" " autocomplete="off" data-q>
+        <span class="m-field__label">Search titles, topics and people</span>
+        <kbd class="vt-kbd" aria-hidden="true">/</kbd>
+      </label>
+      <div class="m-tabs vt-years" data-years>
+        <div class="m-tabs__list" role="tablist" aria-label="Year">
+          <button role="tab" aria-selected="true" data-y="">All</button>
+          <button role="tab" aria-selected="false" data-y="2026">2026</button>
+          <button role="tab" aria-selected="false" data-y="2025">2025</button>
+          <button role="tab" aria-selected="false" data-y="2024">2024</button>
+          <button role="tab" aria-selected="false" data-y="2023">2023</button>
+          <button role="tab" aria-selected="false" data-y="2022">2022</button>
+          <button role="tab" aria-selected="false" data-y="early">Earlier</button>
+        </div>
+      </div>
+      <div class="m-menu vt-sort" data-sort>
+        <button class="m-menu__trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Sort">
+          <span class="m-menu__value">Newest first</span>
+          <svg class="m-ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="m-menu__list" role="menu">
+          <button role="menuitemradio" aria-checked="true" data-s="new">Newest first</button>
+          <button role="menuitemradio" aria-checked="false" data-s="feat">Useful and recent</button>
+          <button role="menuitemradio" aria-checked="false" data-s="use">Most useful</button>
+          <button role="menuitemradio" aria-checked="false" data-s="react">Most reactions</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="vt-layout">
+      <details class="vt-side" data-side open>
+        <summary class="m-btn m-btn--quiet"><span class="m-btn__label">Filters</span><span class="vt-side__n mono" data-side-n></span></summary>
+        <div class="vt-side__in">
+          <h2 class="vt-side__h mono">People <button class="vt-link" data-a-clear hidden>Clear</button></h2>
+          <div class="vt-people" data-people role="group" aria-label="Filter by person"></div>
+          <h2 class="vt-side__h mono">Type</h2>
+          <label class="m-switch vt-res"><input type="checkbox" data-res><span class="m-switch__track"><i></i></span>Resources only <em class="mono" data-res-n></em></label>
+          <p class="vt-side__note mono">Guides, kits, checklists, templates, tools, courses and books.</p>
+          <h2 class="vt-side__h mono">Topics <span class="vt-side__sub">in these results</span></h2>
+          <div class="vt-topics" data-topics role="group" aria-label="Filter by topic"></div>
+        </div>
+      </details>
+
+      <div class="vt-results">
+        <p class="vt-status mono"><span data-count></span><span class="vt-active" data-active></span></p>
+        <ol class="vt-list" data-list aria-live="polite"></ol>
+        <p class="vt-more"><button class="m-btn m-btn--quiet m-btn--plain" data-more data-cursor="More"><span class="m-btn__label">Show 40 more</span></button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="new">
+    <div class="sec-head"><span class="num">01 /</span><span class="ttl">What's new</span></div>
+    <div class="vt-patches" data-patches></div>
+  </section>
+
+  <section class="wrap block" id="timeline">
+    <div class="sec-head"><span class="num">02 /</span><span class="ttl">Timeline</span></div>
+    <div class="vt-time" data-time role="group" aria-label="Posts per month; click a month to filter"></div>
+    <p class="vt-read mono" data-time-read>Posts per month · click a bar to filter</p>
+  </section>
+
+  <!-- Origin, in Nikola's words (20.11.2026), extended for v2 (25.11.2026) -->
+  <section class="wrap block vt-story" id="why">
+    <div class="sec-head"><span class="num">03 /</span><span class="ttl">Why I built it</span></div>
+    <div class="vt-why" data-reveal>
+      <h2>A feed shows today. Good advice lasts for years.</h2>
+      <p>LinkedIn is built to show the newest post. The useful ones, a guide from last spring or a checklist from 2023, sink in the feed and its search can't find them again. An index can. Here each post is one note with a date, a person, its topics and a link back. That is enough to find anything in seconds.</p>
+      <p>The writing stays with the people who wrote it. This page shows titles and points to the originals.</p>
+    </div>
+    <div class="vt-steps">
+      <article class="m-cell" data-reveal><span class="n">1</span><h3>A habit</h3><p>I keep going back to Vitaly Friedman's profile for resources: guides, kits, checklists, research. He has posted one almost every day for years.</p></article>
+      <article class="m-cell" data-reveal style="--d:.06s"><span class="n">2</span><h3>A wall</h3><p>LinkedIn's search could not find them again. No filter by topic, no search inside one person's posts, no way back to the post from last spring.</p></article>
+      <article class="m-cell" data-reveal style="--d:.12s"><span class="n">3</span><h3>A tip</h3><p>A friend from Heroic Rankings recommended Apify for pulling data from a profile. I used it to export the posts.</p></article>
+      <article class="m-cell" data-reveal style="--d:.18s"><span class="n">4</span><h3>A vault</h3><p>The export became an Obsidian vault: one note per post, tagged by topic. Then I added the other people I learn from, <span data-n="authors">12</span> so far.</p></article>
+    </div>
+    <p class="vt-next mono" data-reveal>Next: full archives for the people who have only their latest posts here.</p>
+  </section>
+
+  <section class="wrap block" id="how">
+    <div class="sec-head"><span class="num">04 /</span><span class="ttl">How it's built</span></div>
+    <div class="vt-how">
+      <div class="vt-how__copy" data-reveal>
+        <h2>One note per post. Tags do the rest.</h2>
+        <p>Apify exported the posts, one profile at a time. Each post became a Markdown note with its author, date, reactions, the link to the original and its topics in the frontmatter. An index note per person ties them together in Obsidian.</p>
+        <p>This page reads the same frontmatter. It shows titles and links, never the writing.</p>
+        <h3>Only posts that teach</h3>
+        <p>People post more than design advice: hiring, events, sales, launches, travel. A text score sorted the clear cases, and I read the rest one by one. 741 of the 1,846 posts from the 11 new people stayed. All of Vitaly's posts stayed. Topics for the new people come from the post text: a topic counts when it is in the title or twice in the text.</p>
+        <h3>How the featured post is picked</h3>
+        <p>Every post gets a usefulness score from 0 to 100. Resources count most. Reach is ranked inside each person's own posts, so a small account is not buried by a big one. Vitaly's notes have no reactions, so his reach is the middle value. The featured post has the highest score after recency.</p>
+      </div>
+      <div class="vt-how__code" data-reveal>
+<pre class="code vt-note"><code>---
+title: Watch live how to build a component library in minutes, not months
+author: silbormueller
+date: 2026-11-12
+url: https://www.linkedin.com/posts/…
+likes: 66
+comments: 9
+tags:
+  - design-systems
+  - components
+  - free-resource
+  - guides
+source: linkedin
+---</code></pre>
+<pre class="code vt-note vt-formula"><code>useful   = 0.55 × resource + 0.45 × reach
+resource = 0.35 × resource tags (2 = full)
+         + 0.65 × resource words in the title
+reach    = rank of likes + 2 × comments
+           among the same person's posts
+         × 0.5 for promotions and posts with no topic
+
+featured = useful × 0.5 ^ (days old / 21)</code></pre>
+      </div>
+    </div>
+    <p class="vt-credit mono" data-reveal>All posts by their authors: <span data-credit></span>. This is a personal index, not affiliated with any of them.</p>
+  </section>
+
+</main>
+
+<footer class="mi-foot wrap">
+  <span>Design Vault · side project</span>
+  <span>Created by <a href="https://zlatkovic.design/" data-cursor="Portfolio">Nikola Zlatković</a></span>
+  <a href="#" data-cursor="Top">Back to top ↑</a>
+</footer>
+
+<script src="./js/base.js"></script>
+<script src="./assets/vault/vault-data.js?v=5"></script>
+<script src="./js/mirno.js?v=6"></script>
+<script src="./js/vault.js?v=6"></script>
+</body>
+</html>
